@@ -1,0 +1,686 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>EmployeePanel</class>
+ <widget class="QWidget" name="EmployeePanel">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Панель сотрудника</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget {
+    background-color: #f5f5f5;
+    font-family: 'Segoe UI', Arial;
+}
+QFrame#headerFrame {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #3498db, stop:1 #2c3e50);
+    border-radius: 12px;
+    padding: 20px;
+}
+QLabel#headerLabel {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+QLabel#userRoleLabel {
+    color: #ecf0f1;
+    font-size: 14px;
+}
+QFrame#statFrame {
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 10px;
+    min-width: 80px;
+}
+QLabel#statValue {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+QLabel#statTitle {
+    color: #ecf0f1;
+    font-size: 12px;
+}
+QPushButton#logoutButton {
+    background-color: rgba(255,255,255,0.2);
+    color: white;
+    border: 2px solid white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    min-width: 100px;
+}
+QPushButton#logoutButton:hover {
+    background-color: rgba(255,255,255,0.3);
+}
+QTabWidget::pane {
+    border: 1px solid #C2C7CB;
+    background-color: white;
+    border-radius: 8px;
+}
+QTabBar::tab {
+    background-color: #e9ecef;
+    padding: 12px 24px;
+    margin-right: 2px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    font-weight: bold;
+    color: #495057;
+}
+QTabBar::tab:selected {
+    background-color: #3498db;
+    color: white;
+}
+QGroupBox {
+    font-weight: bold;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    margin-top: 1ex;
+    padding-top: 12px;
+    background-color: white;
+    color: #2c3e50;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 8px 0 8px;
+    color: #3498db;
+}
+QPushButton {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #2980b9;
+}
+QPushButton.danger {
+    background-color: #e74c3c;
+}
+QPushButton.danger:hover {
+    background-color: #c0392b;
+}
+QPushButton.success {
+    background-color: #27ae60;
+}
+QPushButton.success:hover {
+    background-color: #219a52;
+}
+QTableWidget {
+    background-color: white;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    gridline-color: #dee2e6;
+    color: #333333;
+    alternate-background-color: #f8f9fa;
+}
+QTableWidget::item {
+    color: #333333;
+    padding: 8px;
+    border-bottom: 1px solid #dee2e6;
+}
+QTableWidget::item:selected {
+    background-color: #3498db;
+    color: white;
+}
+QHeaderView::section {
+    background-color: #3498db;
+    color: white;
+    padding: 8px;
+    border: none;
+    font-weight: bold;
+}
+QLabel {
+    color: #333333;
+}
+QLineEdit, QTextEdit, QComboBox, QDateEdit, QDoubleSpinBox {
+    color: #333333;
+    background-color: white;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    padding: 6px;
+}
+QLabel#task_timer_label {
+    font-size: 32px;
+    font-weight: bold;
+    color: #3498db;
+    background-color: #f8f9fa;
+    border: 2px solid #3498db;
+    border-radius: 8px;
+    padding: 10px;
+}
+QProgressBar {
+    border: 2px solid #dee2e6;
+    border-radius: 5px;
+    text-align: center;
+    background-color: #f8f9fa;
+}
+QProgressBar::chunk {
+    background-color: #3498db;
+    border-radius: 3px;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QFrame" name="headerFrame">
+     <property name="styleSheet">
+      <string notr="true">background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+    stop:0 #3498db, stop:1 #2c3e50);
+border-radius: 12px;
+padding: 20px;</string>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <item>
+       <layout class="QVBoxLayout" name="verticalLayout_2">
+        <item>
+         <widget class="QLabel" name="headerLabel">
+          <property name="styleSheet">
+           <string notr="true">color: white;
+font-size: 18px;
+font-weight: bold;
+margin-bottom: 5px;</string>
+          </property>
+          <property name="text">
+           <string>Добро пожаловать, Анастасия!</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="userRoleLabel">
+          <property name="styleSheet">
+           <string notr="true">color: #ecf0f1;
+font-size: 14px;</string>
+          </property>
+          <property name="text">
+           <string>Сотрудник команды</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Orientation::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="statsLayout">
+        <item>
+         <widget class="QFrame" name="statFrame1">
+          <property name="styleSheet">
+           <string notr="true">background-color: rgba(255,255,255,0.1);
+border-radius: 8px;
+padding: 10px;
+min-width: 80px;</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_3">
+           <item>
+            <widget class="QLabel" name="myTasksValue">
+             <property name="styleSheet">
+              <string notr="true">color: white;
+font-size: 20px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>0</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="myTasksLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #ecf0f1;
+font-size: 12px;</string>
+             </property>
+             <property name="text">
+              <string>Мои задачи</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="statFrame2">
+          <property name="styleSheet">
+           <string notr="true">background-color: rgba(255,255,255,0.1);
+border-radius: 8px;
+padding: 10px;
+min-width: 80px;</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_4">
+           <item>
+            <widget class="QLabel" name="completedValue">
+             <property name="styleSheet">
+              <string notr="true">color: white;
+font-size: 20px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>0</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="completedLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #ecf0f1;
+font-size: 12px;</string>
+             </property>
+             <property name="text">
+              <string>Завершено</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="statFrame3">
+          <property name="styleSheet">
+           <string notr="true">background-color: rgba(255,255,255,0.1);
+border-radius: 8px;
+padding: 10px;
+min-width: 80px;</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_5">
+           <item>
+            <widget class="QLabel" name="inProgressValue">
+             <property name="styleSheet">
+              <string notr="true">color: white;
+font-size: 20px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>0</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="inProgressLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #ecf0f1;
+font-size: 12px;</string>
+             </property>
+             <property name="text">
+              <string>В работе</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="statFrame4">
+          <property name="styleSheet">
+           <string notr="true">background-color: rgba(255,255,255,0.1);
+border-radius: 8px;
+padding: 10px;
+min-width: 80px;</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_6">
+           <item>
+            <widget class="QLabel" name="workTimeValue">
+             <property name="styleSheet">
+              <string notr="true">color: white;
+font-size: 20px;
+font-weight: bold;</string>
+             </property>
+             <property name="text">
+              <string>0ч</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="workTimeLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #ecf0f1;
+font-size: 12px;</string>
+             </property>
+             <property name="text">
+              <string>Отработано</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer_2">
+        <property name="orientation">
+         <enum>Qt::Orientation::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="logoutButton">
+        <property name="styleSheet">
+         <string notr="true">QPushButton {
+    background-color: rgba(255,255,255,0.2);
+    color: white;
+    border: 2px solid white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    min-width: 100px;
+}
+QPushButton:hover {
+    background-color: rgba(255,255,255,0.3);
+}</string>
+        </property>
+        <property name="text">
+         <string> Выйти</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTabWidget" name="tabWidget">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="tabTasks">
+      <attribute name="title">
+       <string> Мои задачи</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_7">
+       <item>
+        <widget class="QGroupBox" name="currentTaskGroup">
+         <property name="title">
+          <string>Управление задачей</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_8">
+          <item>
+           <widget class="QLabel" name="current_task_info">
+            <property name="text">
+             <string>Нет активной задачи
+Выберите задачу из списка чтобы начать работу</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_2">
+            <item>
+             <widget class="QLabel" name="label">
+              <property name="text">
+               <string>Затраченное время:</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="task_timer_label">
+              <property name="text">
+               <string>00:00:00</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_3">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_3">
+            <item>
+             <widget class="QPushButton" name="start_btn">
+              <property name="text">
+               <string>▶ Начать работу</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="stop_btn">
+              <property name="text">
+               <string> Пауза</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="complete_btn">
+              <property name="text">
+               <string> Завершить</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="myTasksGroup">
+         <property name="title">
+          <string>Список моих задач</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_9">
+          <item>
+           <widget class="QTableWidget" name="my_tasks_table">
+            <column>
+             <property name="text">
+              <string>ID</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Название</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Статус</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Приоритет</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Дедлайн</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Действия</string>
+             </property>
+            </column>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tabRating">
+      <attribute name="title">
+       <string> Рейтинг</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_10">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_4">
+         <item>
+          <widget class="QLabel" name="label_2">
+           <property name="text">
+            <string>Период:</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="rating_period">
+           <item>
+            <property name="text">
+             <string>За день</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>За неделю</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>За месяц</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_4">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="refresh_rating_btn">
+           <property name="text">
+            <string> Обновить</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="export_my_stats_btn">
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #219a52;
+}</string>
+           </property>
+           <property name="text">
+            <string> Экспорт моей статистики</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="ratingGroup">
+         <property name="title">
+          <string>Рейтинг команды</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_11">
+          <item>
+           <widget class="QTableWidget" name="rating_table">
+            <column>
+             <property name="text">
+              <string>Место</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Сотрудник</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Задачи</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Часы</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Эффективность</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Рейтинг</string>
+             </property>
+            </column>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
